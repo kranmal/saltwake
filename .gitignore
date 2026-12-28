@@ -1,0 +1,7 @@
+*.wasm
+*.apk
+*.keystore
+*.jks
+game/shots/
+__pycache__/
+triposr_out/
