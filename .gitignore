@@ -5,3 +5,7 @@
 game/shots/
 __pycache__/
 triposr_out/
+game/ios/vendor/
+game/ios/build/
+xcuserdata/
+game/ios/team.xcconfig

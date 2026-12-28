@@ -25,6 +25,7 @@ On the Pixel 9a, version 0.8 held 60 frames a second through thirty minutes of r
 | Folder | What |
 |---|---|
 | `game/` | The game. `sim.h` and `race.h` hold the rules with no Android code; `main.cpp` is the Vulkan renderer; `java/` has the screens |
+| `game/ios/` | The iPhone app: Xcode project, sound output, controls and screens in Swift |
 | `game/shaders/` | GLSL shaders |
 | `game/tools/` | Scripts that made the craft, landmarks, icon and course maps |
 | `web/` | The project page, with a live WebGL mockup |
@@ -44,6 +45,19 @@ It also needs the usual debug keystore at `%USERPROFILE%\.android\debug.keystore
 ```
 
 The app is signed with your local debug key, so it is for your own phone and not for a store.
+
+### iPhone
+
+You need a Mac with Xcode, an iPhone on iOS 17 or newer, and an Apple developer team for signing. Vulkan runs on Metal through MoltenVK. The simulator is not supported.
+
+```sh
+brew install shaderc        # glslc, for the shaders
+sh game/ios/fetch.sh        # downloads MoltenVK into game/ios/vendor
+echo "DEVELOPMENT_TEAM = XXXXXXXXXX" > game/ios/team.xcconfig   # your team ID; git ignores this file
+open game/ios/Saltwake.xcodeproj
+```
+
+Then pick your phone and run. It has only been tried on an iPhone 17.
 
 ## Tests
 
