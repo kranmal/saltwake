@@ -82,3 +82,9 @@ Then open http://127.0.0.1:8791.
 
 - The lighthouse, freighter, ruin and sea stack began as [TripoSR](https://github.com/VAST-AI-Research/TripoSR) models. The finished shapes are in `game/assets/land.bin`; the raw models that `tools/land.py` reads are not included.
 - The code was written with Claude Code.
+
+## Licence
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md). You may use, change and share this for any noncommercial purpose. If you pass it on, include the licence and the notice in [NOTICE](NOTICE). Commercial use is not covered.
+
+The licence covers what is in this repository. MoltenVK, which the iPhone build downloads, is not included and has its own licence.
