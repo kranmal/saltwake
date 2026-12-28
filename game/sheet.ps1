@@ -1,0 +1,2 @@
+﻿param([string]$tag,[int[]]$at)
+Add-Type -AssemblyName System.Drawing; $W=1200; $H=535; $n=[Math]::Ceiling($at.Count/2); $b=New-Object Drawing.Bitmap ($W*2),($H*$n); $g=[Drawing.Graphics]::FromImage($b); $g.InterpolationMode='HighQualityBicubic'; $k=0; foreach($a in $at){ $m=[Drawing.Image]::FromFile("$PSScriptRoot\shots\${tag}_$a.png"); $g.DrawImage($m,($k%2)*$W,[Math]::Floor($k/2)*$H,$W,$H); $m.Dispose(); $k++ }; $b.Save("$PSScriptRoot\shots\$tag.png"); $g.Dispose(); $b.Dispose()

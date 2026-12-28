@@ -1,0 +1,3 @@
+#version 460
+layout(location=0) in vec4 vC; layout(location=1) in vec2 vQ; layout(location=2) flat in int vR; layout(location=0) out vec4 o;
+void main() { if (vR == 3) { o = vec4(vC.rgb, 1.); return; } float e = max(1. - vQ.y*vQ.y, 0.), a = vR == 2 ? pow(max(1. - dot(vQ, vQ), 0.), 2.) : vR == 4 ? smoothstep(.35, .92, dot(vQ, vQ))*smoothstep(1., .93, dot(vQ, vQ)) : vR == 5 ? e*e*smoothstep(0., .06, vQ.x)*smoothstep(1., .94, vQ.x) : vR == 1 ? e*e*smoothstep(0., .18, vQ.x)*pow(1. - vQ.x, 1.4) : e*(1. - vQ.x*.85); o = vec4(vC.rgb, vC.a*a); }

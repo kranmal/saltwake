@@ -1,0 +1,2 @@
+﻿# Puts pictures from game\shots side by side, two to a row, half size. Usage: board.ps1 out name1,name2
+param([string]$out,[string[]]$n); Add-Type -AssemblyName System.Drawing; $b=New-Object Drawing.Bitmap 2424,([int][Math]::Ceiling($n.Count/2)*540); $g=[Drawing.Graphics]::FromImage($b); $i=0; foreach($s in $n){ $m=[Drawing.Image]::FromFile("$PSScriptRoot\shots\$s.png"); $g.DrawImage($m,($i%2)*1212,[Math]::Floor($i/2)*540,1212,540); $m.Dispose(); $i++ }; $b.Save("$PSScriptRoot\shots\$out.png"); $g.Dispose(); $b.Dispose()

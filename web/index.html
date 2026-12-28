@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Saltwake</title>
+<meta name="claude:search" content="Saltwake, an original anti-gravity racing game for Android set over a drowned coast, now finished. Real phone screenshots of four courses, four craft and every menu, how a race works, measured frame rate and heat from a 30 minute run, and the nine build stages. Also plays the electronic soundtrack and runs the live 3D mockup with twenty-nine visual effects to compare. Dark teal and coral look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,500..900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b3b3f;--deep:#072a2e;--ink:#f3ece1;--dim:#a9c9c5;--hot:#ff6b43;--line:#2a5f61;--shell:#f3ece1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Anybody,"Arial Black",sans-serif;font-stretch:125%;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(27px,3.6vw,38px)}h3{font-size:18px;line-height:1.2}
+p{margin:0;max-width:68ch}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.deep{background:var(--deep)}.shell{background:var(--shell);color:#0b2f33}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#07292d;border-color:var(--ink);font-weight:600}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.top{padding-top:22px;padding-bottom:28px}
+.head{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:end;justify-content:space-between;margin-bottom:18px}.head p{color:var(--dim);max-width:56ch}
+/* phone */
+.phone{background:#0a0d0e;border-radius:clamp(14px,3.4vw,42px);padding:clamp(5px,.9vw,11px);box-shadow:inset 0 0 0 1.5px #4d5a5b,0 22px 50px #03191c}
+html{scroll-padding-top:12px}.scr{position:relative;container-type:inline-size;aspect-ratio:2424/1080;border-radius:clamp(10px,2.7vw,33px);overflow:hidden;background:#0c3e42 url(poster.jpg) center/cover;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.scr canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.phone:fullscreen{border-radius:0;padding:0;display:grid;place-items:center;background:#000}.phone:fullscreen .scr{width:min(100vw,224.4vh);border-radius:0}
+.scr:has(#msg) canvas{visibility:hidden}#msg{position:absolute;z-index:3;left:50%;top:34%;transform:translateX(-50%);width:max-content;max-width:84%;text-align:center;font-weight:600;font-size:max(13px,1.7cqw);background:#04242bdd;border-radius:8px;padding:6px 14px}
+.ui{position:absolute;inset:0;font-size:1.75cqw;line-height:1.3;color:#fff;display:none;text-shadow:0 0 .3cqw #03202499,0 .1cqw .9cqw #032024cc;background:linear-gradient(#03262b99,#03262b00 34%,#03262b00 62%,#03262b88)}
+.ui[data-s=title],.ui[data-s=course],.ui[data-s=craft],.ui[data-s=results]{background:linear-gradient(90deg,#03262bb0,#03262b00 62%)}.ui.on{display:block}.ui>*{position:absolute}
+.ui b,.ui .n{font-family:Anybody,"Arial Black",sans-serif;font-stretch:120%;font-weight:800;font-variant-numeric:tabular-nums}
+.ui button{min-height:0;border:0;border-radius:1cqw;padding:1.3cqw 2.2cqw;font-weight:600;text-align:left}
+.logo{display:block;overflow:visible;height:auto}h1 .logo{width:min(100%,430px);margin:6px 0}.ui .logo{width:70cqw}
+.ui[data-s=title]{background:linear-gradient(#03161be0,#03161b8c 44%,#03161b00 68%)}
+.ui button{border-radius:2.2cqw 0 0 0;padding:1.3cqw 2.6cqw}.ui .pan{border-radius:0 0 2.6cqw 0;background:#10424ae0}.ui button.pan{border-radius:2.2cqw 0 0 0}
+.ui[data-s=course],.ui[data-s=craft],.ui[data-s=results]{background:linear-gradient(90deg,#03161bd9,#03161b99 38%,#03161b00 72%)}
+.hd{left:6%;top:11%;display:grid;justify-items:start}.gl{display:flex;flex:none;flex-direction:column;gap:.17em;align-items:flex-start}.gl svg{display:block;height:1em;width:auto;overflow:visible;fill:none;stroke:currentColor;stroke-width:26}
+.hd .strip{width:auto;max-width:48cqw}.strip p{display:block;padding:1.25cqw 1.5cqw;align-self:center;line-height:1.2;text-wrap:balance}
+.tabs{gap:.4cqw}.ui .tabs button{border-radius:0;background:#10424ae0}.ui .tabs button:first-child{border-radius:2.2cqw 0 0 0}.ui .tabs button:last-child{border-radius:0 0 2.2cqw 0}.ui .tabs button[aria-pressed=true]{background:#fff;color:#03161b;text-shadow:none}
+.ui .scale{border-radius:0;height:1.1cqw}.ui .scale i{border-radius:0}.seg,#cs .scale{-webkit-mask:repeating-linear-gradient(90deg,#000 0 1.05cqw,#0000 1.05cqw 1.3cqw);mask:repeating-linear-gradient(90deg,#000 0 1.05cqw,#0000 1.05cqw 1.3cqw)}
+.tab{display:grid;font-weight:700;text-shadow:none;line-height:1}.tab span{padding:0 1cqw;display:flex;align-items:center;background:var(--hot);color:#240a02}.tab span+span{background:#10424ae0;color:#fff;border-radius:0 0 1.4cqw 0}
+.ui small.tab1{background:#10424ae0;text-shadow:none;padding:.4cqw 1.2cqw;border-radius:0 0 1.2cqw 0;margin-top:.8cqw;width:max-content;justify-self:center}#oop small{margin-inline:auto}
+.strip{display:flex;align-items:stretch;width:70cqw;margin-top:1.5cqw;background:var(--hot);color:#240a02;text-shadow:none;font-size:1.75cqw;font-weight:700;line-height:1;border-radius:0 0 2.2cqw 0;overflow:hidden}
+.strip>*{padding:1.25cqw 1.5cqw;display:flex;align-items:center}.strip svg{width:5.4cqw;flex:none;padding:.7cqw 1cqw;background:#fff;fill:#240a02}.strip b{flex:1;font-size:2cqw}.strip span{border-left:.2cqw solid #240a02}
+@media(prefers-reduced-motion:no-preference){.ui.on .wk{animation:wk .45s cubic-bezier(.2,.8,.2,1)}@keyframes wk{from{transform:translateX(-420px)}}}
+.pri{background:var(--hot)!important;color:#240a02!important;text-shadow:none}
+.pan{background:#06282ddd;border-radius:1.4cqw;padding:2cqw 2.4cqw;text-shadow:none}
+.ui small{font-size:1.6cqw;font-weight:600;display:block}
+.scale{height:.7cqw;background:#ffffff38;border-radius:1cqw;overflow:hidden}.scale i{display:block;height:100%;background:var(--hot)}
+.st{display:grid;grid-template-columns:8.5cqw 1fr;gap:1.1cqw 1cqw;align-items:center}
+#split{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;display:none;padding:0;border:0;border-radius:0;background:linear-gradient(90deg,transparent 21px,#fff 21px 23px,transparent 23px)}
+#split::after{content:"";position:absolute;left:7px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 9px #fff,inset 0 0 0 15px var(--hot)}
+.tag{position:absolute;top:50%;margin-top:-34px;font-size:max(13px,1.5cqw);font-weight:600;background:#04191ccc;padding:2px 9px;border-radius:6px;display:none;pointer-events:none}
+.bar{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:16px;align-items:start;justify-content:space-between}
+.lab{font-size:14px;color:var(--dim);margin-bottom:6px}
+.fx{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 48px;margin-top:24px}
+#say{background:var(--deep);border-radius:14px;padding:24px;align-self:start}#say h3{font-size:24px;margin-bottom:10px}#say p+p{margin-top:10px;color:var(--dim)}
+#fxl{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}#fxl button{text-align:left;display:flex;justify-content:space-between;gap:8px}#fxl span:last-child{opacity:.75;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 44px;margin-top:24px}.two p{margin-top:6px}
+.shell p{color:#22484b}
+.bud{display:grid;grid-template-columns:minmax(0,190px) 1fr 58px;gap:6px 14px;align-items:center;margin-top:24px;font-variant-numeric:tabular-nums}.bud i{display:block;height:16px;background:#0e6a6b;border-radius:3px}.bud i.h{background:var(--hot)}.bud span:nth-child(3n){text-align:right}
+.steps{list-style:none;margin:26px 0 0;padding:0}.steps li{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.5fr);gap:4px 24px;padding:16px 0;border-top:1px solid #0b2f3333}.steps .big{font-size:30px;color:#c23c17}.steps p{margin-top:0}
+@media(max-width:760px){.fx{grid-template-columns:minmax(0,1fr)}#say{order:-1}.steps li{grid-template-columns:34px minmax(0,1fr)}.steps p{grid-column:2}.bud{grid-template-columns:minmax(0,120px) 1fr 52px;font-size:14px}}
+.shot{display:block;width:100%;height:auto;aspect-ratio:2424/1080;border-radius:clamp(10px,2.7vw,33px);background:var(--deep)}
+.cap{margin-top:14px;color:var(--dim);font-size:15px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:22px 32px;margin-top:24px}.stat .big{font-size:clamp(30px,4vw,44px);display:block}.stat p{font-size:15px;margin-top:4px}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px 40px;margin-top:26px}.four h3{font-size:22px}.four p{margin-top:6px}.four .dim{color:var(--dim)}
+.four img,.gal img{display:block;width:100%;height:auto;aspect-ratio:1212/540;border-radius:14px;background:var(--deep)}.four img+h3{margin-top:14px}
+.map{display:grid;grid-template-columns:clamp(96px,30%,170px) minmax(0,1fr);gap:20px;align-items:start}.map svg{width:100%;fill:none;stroke:var(--ink);stroke-width:4.5;stroke-linejoin:round}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:18px;padding-bottom:10px}.gal figure{flex:0 0 min(86%,760px);margin:0;scroll-snap-align:start}.gal figcaption{margin-top:10px;max-width:60ch}
+.gh{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:end}
+#msg:has(#go){background:none;padding:0;top:42%}#go{padding:12px 22px;font-weight:700;border:0;border-radius:14px 0 0 0;min-height:48px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="logo" fill="none" stroke="#fff" stroke-width="26"><path transform="translate(0)" d="M140 13H31.500A18.500 18.500 0 0 0 31.500 50H108.500A18.500 18.500 0 0 1 108.500 87H0"/><path transform="translate(148)" d="M13 100V51A38 38 0 0 1 51 13H127V100M13 63H127"/><path transform="translate(296)" d="M13 0V49A38 38 0 0 0 51 87H120"/><path transform="translate(372)" d="M0 13H130M65 13V100"/><path transform="translate(510)" d="M13 0V49A38 38 0 0 0 51 87H159V0M86 24V87"/><path transform="translate(690)" d="M13 100V51A38 38 0 0 1 51 13H127V100M13 63H127"/><path transform="translate(838)" d="M13 0V100M127 0V12A38 38 0 0 1 89 50H13M89 50A38 38 0 0 1 127 88V100"/><path transform="translate(986)" d="M130 13H50A37 37 0 0 0 50 87H130M13 50H118"/></g>
+<g id="mark"><path d="M50 0A50 50 0 0 1 98 36H2A50 50 0 0 1 50 0Z"/><path d="M0 45H76V59H1A50 50 0 0 1 0 45ZM85 45H100A50 50 0 0 1 99 59H85Z"/><path d="M4 68H44V82H13A50 50 0 0 1 4 68ZM53 68H96A50 50 0 0 1 87 82H53Z"/><path d="M22 91H78A50 50 0 0 1 22 91Z"/></g>
+</defs></svg>
+<header class="band top"><div class="in">
+  <div class="head"><h1><svg class="logo" viewBox="0 0 1116 100" role="img" aria-label="Saltwake"><use href="#logo"/></svg></h1><p>An original hover racer, finished and running on your Pixel 9a. Light craft skim a wet road above a drowned coast. Skim lower to charge a surge, but steering gets heavier.</p></div>
+  <div class="phone"><img class="shot" id="hero" src="shots/race-night.jpg" width="1700" height="757" alt="Racing on Harbour Night in heavy rain: a purple craft riding the glowing blue current band, with a rival just ahead"></div>
+  <div class="bar" style="align-items:center"><div class="row" id="hs"></div><p class="lab" style="margin:0">Version 0.9, 28 December 2026. Screenshots from the phone.</p></div>
+</div></header>
+
+<section class="band deep"><div class="in"><h2>Four courses, four different roads</h2>
+  <div class="four" id="crs"></div></div></section>
+
+<section class="band"><div class="in"><h2>Four craft, each best somewhere</h2>
+  <p style="margin-top:10px;color:var(--dim)">Seven rivals share the same four craft. To check that none is a poor choice, the game raced itself 150 times on every course. Each craft came out on top on one of them.</p>
+  <div class="four" id="crf"></div></div></section>
+
+<section class="band shell"><div class="in"><h2>How a race works</h2><div class="two">
+  <div><h3>Skim to charge</h3><p>Hold the big button to drop low. You go faster and your surge charges, but you steer less sharply, and swells washing over the road can push you off line.</p></div>
+  <div><h3>Spend a surge</h3><p>A full charge buys one of three things: Surge, a burst of speed; Swell, a wave that rocks craft ahead; or Shell, which takes the next hit. No guns or missiles.</p></div>
+  <div><h3>Hit the boost strips</h3><p>Green strips throw you forward and repair the hull a little. They sit to one side of the road, so each one is a choice between speed and a clean corner.</p></div>
+  <div><h3>Mind the edge</h3><p>Some stretches have no rail. A warning comes up first. Slide too far and the craft drops into the sea, then returns a few seconds later.</p></div>
+  <div><h3>Crashes count</h3><p>Contact is judged on the whole craft, nose to wingtips. Knocks wear the hull down. Run out of hull, or hit wreckage head-on, and the craft breaks apart.</p></div>
+  <div><h3>Rivals and barges</h3><p>Seven rivals drive by the same rules as you, at three levels, and can fall or crash too. Three slow barges keep to their lane and have to be passed.</p></div>
+  <div><h3>Ride the wake</h3><p>Sitting behind another craft pulls you along. The race display tells you when it is working.</p></div>
+  <div><h3>Ride the current</h3><p>Each course has three stretches with a glowing blue band that swings across the road. Stay on it for up to about 30 km/h more. Rivals go for it too.</p></div>
+  <div><h3>Ways to play</h3><p>A single race of three laps, a time trial against the ghost of your best lap, or a championship of four rounds that saves after each one.</p></div>
+  <div><h3>Controls</h3><p>Steer with a thumb, by turning the phone, or with a gamepad. There is a left-handed layout, three steering strengths, steering help and optional automatic speed.</p></div>
+  <div><h3>Easier on the eyes</h3><p>If your phone is set to remove animations, camera shake, blur and boost effects start low. Wreckage has pale stripes so it stands out for color-blind players.</p></div>
+  <div><h3>Private and offline</h3><p>The app has no internet permission, adverts, accounts or purchases. The only permission it asks for is vibration.</p></div>
+</div></div></section>
+
+<section class="band deep"><div class="in"><div class="gh"><h2>Every screen</h2><div class="row"><button id="gp">Previous</button><button id="gn">Next</button></div></div>
+  <div class="gal" id="gal" tabindex="0" role="region" aria-label="Screenshots of the menus"></div></div></section>
+
+<section class="band"><div class="in"><h2>Thirty minutes at 60 pictures a second</h2>
+  <p style="margin-top:10px;color:var(--dim)">On 28 December 2026 version 0.8 drove itself through eight races, two on each course, with every effect on and the phone charging over USB.</p>
+  <div class="stat">
+    <div><span class="big">60</span><p>pictures a second on average, in every race</p></div>
+    <div><span class="big">34</span><p>late pictures out of roughly 108,000, the worst taking 66 ms</p></div>
+    <div><span class="big">0</span><p>crashes and gaps in the sound</p></div>
+    <div><span class="big">42.7&nbsp;°C</span><p>outside of the phone at the end, up from 31.6 and still rising slowly</p></div>
+    <div><span class="big">0.5&nbsp;s</span><p>to get a course ready, or 1.1 seconds the first time</p></div>
+  </div>
+  <h3 style="margin-top:36px;font-size:22px">Where the time goes in one picture</h3>
+  <p style="margin-top:8px;color:var(--dim)">Average milliseconds on the graphics chip during that run. It has 16.7 for each picture and used 12.7. Version 0.9, with the current band and heavier rain, used 13 to 14 and still held 60 in two minutes of racing.</p>
+  <div class="bud" id="bud"></div>
+  <div class="two">
+    <div><h3>Picture size</h3><p>The 3D scene is drawn at 67% size and enlarged. The plan hoped for 85%, but the first test showed that would not fit. Lettering and buttons are drawn at full size.</p></div>
+    <div><h3>If the phone gets hot</h3><p>The 3D picture is set to shrink to 60%, then 52%, to protect the frame rate. The run never got hot enough to trigger it, so this has not been seen working.</p></div>
+    <div><h3>Saving power</h3><p>Menus drop to half rate after 12 seconds untouched, and a paused race redraws about once a second. The screen may sleep when you are not racing.</p></div>
+    <div><h3>Built with</h3><p>Vulkan and C++ for the game, plain Java for the menus, and no game engine. Craft shapes go through Blender, landmarks began in TripoSR, and the rest is built in code. The app is under 6 MB.</p></div>
+  </div></div></section>
+
+<section class="band deep"><div class="in"><h2>Three original tunes</h2>
+  <p style="margin-top:10px;color:var(--dim)">Hard breakbeats and bass lines built around a hook, in the spirit of 90s big beat and electronica. The game makes every note and drum in code, with no recordings. These players run the versions written for the mockup, so they will not match the phone exactly.</p>
+  <div class="two" id="trs"></div>
+  <label for="vol" class="lab" style="display:block;margin-top:24px">Volume</label><input id="vol" type="range" min="0" max="100" value="70" style="width:min(100%,320px);height:44px;accent-color:var(--hot)"></div></section>
+
+<section class="band" id="mock"><div class="in"><h2>The mockup it was built from</h2>
+  <p style="margin:10px 0 20px;color:var(--dim)">This live scene came first and set the look. It runs in your browser and is not the finished game. Starting it can take about 40 seconds the first time.</p>
+  <div class="phone" id="phone"><div class="scr" id="scr">
+    <canvas id="cv" aria-label="Live scene: a hover craft racing along a wet road over the sea"></canvas><div id="msg"><button id="go" class="pri">Start the live mockup</button></div>
+    <div id="bld" style="display:none;position:absolute;z-index:3;color:#fff;left:50%;top:44%;transform:translateX(-50%);background:#06181dcc;border-radius:.8cqw;padding:1cqw 2cqw;font-size:2cqw">Preparing this course</div>
+ <div class="ui" data-s="race">
+      <div style="left:4%;top:6%"><div style="display:flex;gap:1cqw;align-items:stretch"><span id="plc" style="font-size:6.4cqw"></span><div class="tab"><span>of 8</span><span>Lap 2 of 3</span></div></div><div class="scale seg" style="width:19cqw;margin-top:1cqw"><i id="hul" style="background:#fff"></i></div><small>Hull</small></div>
+      <div id="wrn" style="left:50%;top:32%;transform:translateX(-50%);opacity:0;background:#c9200e;border-radius:0 0 1.4cqw 0;padding:.6cqw 1.8cqw;font-weight:700;text-shadow:none;transition:opacity .15s">Open edge</div>
+      <div id="oop" style="left:50%;top:36%;transform:translateX(-50%);text-align:center;opacity:0;width:60cqw"><span id="oo1" style="font-size:5cqw;display:flex;justify-content:center"></span><small id="oo2" class="tab1" style="font-size:2cqw"></small></div>
+      <div style="left:50%;top:6%;transform:translateX(-50%);display:grid;justify-items:center"><span id="clk" style="font-size:2.6cqw"></span><small class="tab1">0.8 s behind Skua</small></div>
+      <svg style="right:4%;top:6%;width:13cqw" viewBox="0 0 130 80" fill="none"><path id="trk" d="M18 58C4 38 22 14 46 18s26 26 46 20 34 6 26 24-34 14-52 8-38 8-48-12Z" stroke="#fff" stroke-width="5" stroke-opacity=".75"/><circle id="dot" r="6" fill="#ff6b43" stroke="#fff" stroke-width="2"/></svg>
+      <div style="left:4%;bottom:7%;width:21cqw;height:9cqw;border-radius:3cqw 0 0 0;background:linear-gradient(#fff,#fff) center/.25cqw 34% no-repeat,#10424ab8;border-bottom:.5cqw solid #fff"><i id="knob" style="position:absolute;left:50%;top:50%;width:6cqw;height:6.6cqw;margin:-3.3cqw -3cqw;border-radius:2.2cqw 0 0 0;background:#fff"></i></div>
+      <div style="left:50%;bottom:5%;transform:translateX(-50%);width:28.4cqw;text-align:center"><div style="display:flex;justify-content:center;align-items:end;gap:.8cqw;font-weight:700"><span id="spd" style="font-size:4.8cqw"></span>km/h</div><div class="scale seg" style="margin-top:1cqw"><i id="chg"></i></div><small>Surge charge</small></div>
+      <span id="bst" style="left:50%;top:25%;transform:translateX(-50%);font-size:3.4cqw;color:#c8ff4a;opacity:0;transition:opacity .15s"></span>
+      <button id="surge" class="pri" style="right:18%;bottom:7%;width:10cqw;height:9cqw;border-radius:3cqw 0 0 0;padding:0;text-align:center">Surge</button>
+      <button id="skim" style="right:4%;bottom:7%;width:12.5cqw;height:12.5cqw;border-radius:4cqw 0 0 0;padding:0;text-align:center;background:#10424ab8;border-bottom:.5cqw solid #fff">Hold to skim</button>
+    </div>
+    <div class="ui" data-s="title">
+      <div style="left:6%;top:15%"><svg class="logo" viewBox="0 0 1116 100" role="img" aria-label="Saltwake"><path class="wk" d="M-420 74H1V100H-420Z" fill="#fff"/><use href="#logo"/></svg>
+        <div class="strip"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><b>Ride low. Ride the wake.</b><span>4 courses</span><span>4 craft</span><span>8 racers</span></div></div>
+      <div style="left:6%;bottom:12%;display:flex;gap:1.2cqw"><button class="pri" data-go="course">Race</button><button class="pan" data-go="craft">Craft</button><button class="pan" data-go="settings">Settings</button></div>
+      <small style="right:5%;bottom:12%">Best on Pale Harbour 2:51.08</small>
+    </div>
+    <div class="ui" data-s="craft">
+      <div class="hd"><span id="cn" style="font-size:7cqw"></span><div class="strip" id="cst"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><p id="cd"></p></div></div>
+      <div class="pan" style="left:6%;bottom:10%;width:36cqw"><div class="st" id="cs"></div></div>
+      <div id="cl" class="tabs" style="right:6%;top:11%;display:grid;width:17cqw"></div>
+      <button class="pri" data-go="course" style="right:6%;bottom:10%;width:17cqw">Use this craft</button>
+    </div>
+    <div class="ui" data-s="course">
+      <div class="hd"><span id="on" style="font-size:4.9cqw"></span><div class="strip"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><p id="ofa"></p></div><p id="od" style="width:46cqw;margin-top:1.4cqw"></p></div>
+      <div class="pan" style="right:6%;top:11%;width:27cqw;padding:2cqw"><svg viewBox="0 0 130 80" fill="none" style="width:100%;display:block" role="img" aria-label="Map of this course"><path id="omap" stroke="#fff" stroke-width="5"/></svg></div>
+      <div id="ol" class="tabs" style="left:6%;bottom:10%;display:flex"></div>
+      <button class="pri" data-go="race" style="right:6%;bottom:10%">Start race</button>
+    </div>
+    <div class="ui" data-s="results">
+      <div class="hd"><span data-gl="Second place" data-wrap="1" style="font-size:4.9cqw"></span><div class="strip"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><p>Pale Harbour</p><span>3 laps</span></div></div>
+      <div class="pan" style="right:6%;top:11%;width:41cqw;padding:0" id="rl"></div>
+      <div style="left:6%;bottom:10%;display:flex;gap:1.2cqw"><button class="pri" data-go="race">Race again</button><button class="pan" data-go="course">Courses</button></div>
+      <div style="left:6%;top:57%"><span data-gl="0:56.31" style="font-size:3.4cqw"></span><small style="margin-top:1cqw">Your best lap, 0.42 s faster than before</small></div>
+    </div>
+    <div class="ui" data-s="settings">
+      <div class="pan" style="inset:5.5% 6%;padding:1.6cqw 2.4cqw;display:grid;grid-template-columns:1fr 1fr;gap:1cqw 5cqw;align-content:space-between">
+        <span data-gl="Settings" style="font-size:3.6cqw;grid-column:1/-1;padding:.6cqw 0"></span><div id="s1" style="display:grid;gap:.5cqw"></div><div id="s2" style="display:grid;gap:.5cqw"></div>
+        <button class="pri" data-go="title" style="justify-self:start">Done</button></div>
+    </div>
+    <button id="split" aria-label="Move the comparison line" role="slider" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"></button><span class="tag" id="tl">Off</span><span class="tag" id="tr">On</span>
+  </div></div>
+  <div class="bar"><div><div class="lab">Screens</div><div class="row" id="scs"></div></div><div><div class="lab">Courses</div><div class="row" id="cos"></div></div><div><div class="lab">Sound and view</div><div class="row"><button id="snd" aria-pressed="false">Play music</button><button id="stl" aria-pressed="false">Sharp still</button><button id="fs">Full screen</button></div></div><div><div class="lab">Try it</div><div class="row"><button id="dofall">Fall off</button><button id="docrash">Crash</button></div></div></div>
+  <p class="cap">Drag left and right on the race screen to steer, and hold the big button to skim. Arrow keys work too. The scene lowers its sharpness to stay smooth; Sharp still pauses it at full quality. Names, times and rivals in it are sample content. The current band is in the game but not in this mockup.</p>
+  <h2 style="margin-top:clamp(36px,5vw,64px)">All twenty-nine effects, on and off</h2>
+  <p style="margin-top:10px;color:var(--dim)">Pick one to split the mockup: left without it, right with it. All twenty-nine are in the game too, each with its own switch under Settings, Picture.</p>
+  <div class="fx"><div><div id="fxl"></div><button id="full" style="margin-top:12px">Show the full picture</button></div><div id="say" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band shell"><div class="in"><h2>Nine stages, all passed</h2><ol class="steps" id="stg"></ol></div></section>
+
+<section class="band deep"><div class="in"><h2>What is still open</h2><div class="two">
+  <div><h3>Not tested</h3><p>A real gamepad (a simulated one worked), phone calls or unplugging headphones during a race, a long session on battery alone, and a repeat of the 30 minute run on version 0.9.</p></div>
+  <div><h3>Left out</h3><p>There is no 120 mode: the first test showed that 60 is the limit with everything on.</p></div>
+  <div><h3>The name</h3><p>Saltwake is a working name. Nobody has checked whether it is free to use, which matters only if you publish the game.</p></div>
+</div></div></section>
+
+<script src="models.js"></script>
+<script src="scene.js"></script>
+<script src="music.js"></script>
+<script>{
+const $=i=>document.getElementById(i), el=(q,r=document)=>[...r.querySelectorAll(q)];
+const FX=[
+ ['Procedural noise',0,'Drives the clouds, rock faces, damp patches on the road and small ripples.'],
+ ['Wave shader',0,'Moves the sea in rolling swells with foam on the crests. Swells also push craft that skim too low.'],
+ ['Normal map',0,'Adds seams, grain and small ripples that catch the light without extra geometry.'],
+ ['Ambient occlusion',0,'Darkens the places where shapes meet, such as under the rails and where wings join the hull.'],
+ ['HDRI sky',0,'A sky with a true range of brightness, so the sun lights and tints everything below it.'],
+ ['Soft shadows',0,'Shadow edges start crisp near the object and soften further away. Switched off, the edges turn hard.'],
+ ['Planar reflection',0,'Mirrors craft, arches and rocks in the wet road and the sea.'],
+ ['Subsurface scattering',0,'Lets sunlight glow through fins, arch crests, ice and wave tops.'],
+ ['Particles',0,'Spray behind the craft, embers from the jets and mist in the air.'],
+ ['Volumetric light',0,'Shafts of light through arches and between sea stacks.'],
+ ['Color grade',0,'A film-style finish: warm halos round bright lights, cool shadows, fine grain, and a mood for each course.'],
+ ['Erosion noise',0,'Carves gullies, ledges and banded layers into rock and ice, so they look weathered by water.'],
+ ['PBR materials',0,'Metal, painted hull, carbon, glass, wet road and ice each reflect light the way the real surface does.'],
+ ['Atmospheric scattering',0,'Air scatters blue light first, so the sky deepens overhead, warms near a low sun, and distant towers fade in color.'],
+ ['Volumetric clouds',0,'Clouds with real depth that shade themselves, glow at the edges near the sun and drift as you race.'],
+ ['Roughness map',0,'Varies the shine across a surface: worn racing lines, scuffed paint, damp stone and streaked metal.'],
+ ['Shadow map',0,'The scene is drawn once from the sun, so every surface can look up whether something blocks its light.'],
+ ['Global illumination',0,'Sunlit surfaces bounce their color onto what is near them: orange from a fin onto the road, light from the road up under a wing.'],
+ ['Screen-space reflections',0,'Hulls, rails, window glass and ice mirror what is around them, using the picture already drawn.'],
+ ['Instancing',0,'One gull is stored once and drawn 220 times in a single call. Switched off, the flocks vanish.'],
+ ['Direct lighting',0,'Rail lamps and engines light the road and craft as they pass, and each craft gets its own soft key light, cooler fill and bright rim. Clearest on Harbour Night.'],
+ ['Dynamic shadows',0,'Every craft throws moving shadows from the rail lamps and from other engines, which swing round as you pass.'],
+ ['Clear coat',0,'A thin layer of gloss over the paint, so hulls keep a sharp shine even where the color underneath is scuffed.'],
+ ['Unlit textures',0,'Signs on arches and towers glow at their own brightness, day or night, whatever light falls on them.'],
+ ['Wet road',0,'Standing water darkens the road and turns it into a mirror, with rain rings on the night courses.'],
+ ['Fine geometry',0,'Engine intakes, vents, panel joints and wing flaps on the craft, clamps along the rails and beams under the road.'],
+ ['Modular facades',0,'Tower fronts are put together from window bays, balconies, louvres, plant boxes and ledges, mixed differently on every building. Switched off, the walls go flat.'],
+ ['Modeled landmarks',0,'Lighthouses, stranded freighters, broken towers and sea stacks beside the road. Each began as one picture, which the AI tool TripoSR turned into a full 3D model. Switched off, plain towers and rocks take their place.'],
+ ['Motion blur',0,'Streaks the world at speed while your craft stays sharp.']];
+const order=FX.map((_,i)=>i), BIT=[0,1,2,3,4,5,6,7,8,9,10,12,13,14,15,16,17,18,19,20,23,24,21,22,25,26,27,28,11];
+FX.forEach((f,i)=>f[4]=BIT[i]);
+const WANT=['Procedural noise','Normal map','Roughness map','Ambient occlusion','HDRI sky','Soft shadows','Planar reflection','Subsurface scattering','Particles','Volumetric light','Motion blur','Color grade','PBR materials','Volumetric clouds','Shadow map','Global illumination','Screen-space reflections','Instancing','Direct lighting','Dynamic shadows','Clear coat','Unlit textures','Wet road','Fine geometry','Modular facades','Modeled landmarks'];
+FX.sort((a,b)=>(WANT.indexOf(a[0])+99)%99-(WANT.indexOf(b[0])+99)%99);
+const S=[['race','Race'],['title','Title'],['course','Courses'],['craft','Craft'],['results','Results'],['settings','Settings']];
+const CO=[['Pale Harbour','A flooded port at dawn. Wide, flowing bends between drowned towers, no two quite alike, with sea stacks and a windowed tunnel.'],['Blue Shelf','A cracked ice shelf at noon. The widest road, with very long sweepers, big climbs and drops, long open edges and one long ice tunnel.'],['Lantern Deep','A basalt coast at night. Narrow, steeply banked switchbacks through close hoops, with short tunnels and boost strips in quick succession.'],['Harbour Night','The old docks after dark, in the rain. Straights broken by sudden side-steps, past lit windows and glowing signs mirrored in a soaking road.']];
+const TUNE=[0,1,2,2];
+const ABOUT=['A flooded port at dawn. Flowing bends between drowned towers, with sea stacks and wide water.','A cracked ice shelf at noon. Big climbs and drops, long open edges and one long ice tunnel.','A basalt coast at night. Switchbacks through close hoops, with three short tunnels and the most boost strips for its length.','The old docks after dark, in the rain, past lit windows and glowing signs mirrored in a soaking road.'];
+const WINS=['Won most often on Harbour Night: 56 of 150 races.','Won most often on Pale Harbour: 54 of 150 races.','Won most often on Lantern Deep: 72 of 150 races.','Won most often on Blue Shelf: 73 of 150 races.'];
+const CR=[['Petrel','Balanced and forgiving. Needle nose, twin pods.',[70,68,70,66],[1,.27,.09]],['Skua','Long and narrow. Quickest in a straight line, slow to turn.',[92,58,48,60],[.05,.62,.60]],['Tern','Short nose, wide pods. Turns on a coin, easily knocked.',[62,80,94,38],[.95,.62,.10]],['Gannet','Broad and heavy. Charges fast when low.',[76,46,52,95],[.62,.16,.50]]];
+const css=c=>`rgb(${c.map(v=>Math.round(255*Math.pow(v,1/2.2))).join()})`;
+// The logo's lettering, drawn as strokes on a 100-high grid: [width, path]
+const GL={A:[140,'M13 100V51A38 38 0 0 1 51 13H127V100M13 63H127'],B:[140,'M13 0V100M13 13H108.5A18.5 18.5 0 0 1 108.5 50H13M108.5 50A18.5 18.5 0 0 1 108.5 87H13'],C:[130,'M130 13H50A37 37 0 0 0 50 87H130'],D:[140,'M13 0V100M13 13H90A37 37 0 0 1 90 87H13'],E:[130,'M130 13H50A37 37 0 0 0 50 87H130M13 50H118'],F:[125,'M13 100V50A37 37 0 0 1 50 13H125M13 55H114'],G:[132,'M132 13H50A37 37 0 0 0 50 87H119V50H76'],H:[140,'M13 0V100M127 0V100M13 50H127'],I:[26,'M13 0V100'],K:[140,'M13 0V100M127 0V12A38 38 0 0 1 89 50H13M89 50A38 38 0 0 1 127 88V100'],L:[120,'M13 0V49A38 38 0 0 0 51 87H120'],N:[140,'M13 100V13H89A38 38 0 0 1 127 51V100'],O:[140,'M50 13H90A37 37 0 0 1 90 87H50A37 37 0 0 1 50 13Z'],P:[140,'M13 0V100M13 13H105A22 22 0 0 1 105 57H13'],R:[140,'M13 0V100M13 13H108.5A18.5 18.5 0 0 1 108.5 50H13M89 50A38 38 0 0 1 127 88V100'],S:[140,'M140 13H31.5A18.5 18.5 0 0 0 31.5 50H108.5A18.5 18.5 0 0 1 108.5 87H0'],T:[130,'M0 13H130M65 13V100'],U:[140,'M13 0V49A38 38 0 0 0 51 87H127V0'],W:[172,'M13 0V49A38 38 0 0 0 51 87H159V0M86 24V87'],
+1:[140,'M30 13H75V100'],2:[140,'M0 13H108.5A18.5 18.5 0 0 1 108.5 50H50A37 37 0 0 0 13 87H140'],3:[140,'M0 13H108.5A18.5 18.5 0 0 1 108.5 50H22M108.5 50A18.5 18.5 0 0 1 108.5 87H0'],4:[140,'M13 0V62H140M106 0V100'],5:[140,'M134 13H13V50H108.5A18.5 18.5 0 0 1 108.5 87H0'],6:[140,'M130 13H50A37 37 0 0 0 50 87H108.5A18.5 18.5 0 0 0 108.5 50H13'],7:[140,'M0 13H127Q76 42 76 100'],8:[140,'M31.5 50A18.5 18.5 0 0 1 31.5 13H108.5A18.5 18.5 0 0 1 108.5 50ZM31.5 50A18.5 18.5 0 0 0 31.5 87H108.5A18.5 18.5 0 0 0 108.5 50'],9:[140,'M10 87H90A37 37 0 0 0 90 13H31.5A18.5 18.5 0 0 0 31.5 50H127'],':':[26,'M13 18V44M13 60V86'],'.':[26,'M13 74V100']};GL[0]=GL.O;
+function gl(e,t,wrap){t=String(t);if(e.dataset.t===t)return;e.dataset.t=t;e.className='gl';e.setAttribute('role','img');e.setAttribute('aria-label',t);
+ e.innerHTML=(wrap?t.split(' '):[t]).map(w=>{let x=0,d='',q='';for(const c of w.toUpperCase()){if(q==='L'&&c==='T')x-=52;const g=GL[c];if(g){d+=`<path transform="translate(${x})" d="${g[1]}"/>`;x+=g[0]+8}else x+=46;q=c}return `<svg viewBox="0 0 ${x-8} 100" style="width:${(x-8)/100}em" aria-hidden="true">${d}</svg>`}).join('')}
+let booted=false,sc,sel=-1,cur='race',split=.5,craft=0;
+const btns=(id,a,f)=>{$(id).innerHTML=a.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');b&&f(+b.dataset.i)}};
+const press=(id,i)=>el('button',$(id)).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const poke=()=>{if(sc&&sc.ok&&(still||hush)&&!waiting())sc.draw()};
+function waiting(){const k=MOODS[sc.state.mood].kind,w=!sc.sets[k]?.ok;$('bld').style.display=w?'block':'none';if(w)sc.course(k).then(poke);return w}
+function show(k,push){cur=k;el('.ui').forEach(u=>u.classList.toggle('on',u.dataset.s===k));press('scs',S.findIndex(s=>s[0]===k));if(sc)sc.state.cam=k==='settings'?'race':k;if(push)history.replaceState(null,'','#'+k);poke()}
+const MAPS=['M18 60C2 44 8 16 34 14S66 34 84 30 118 10 122 32 104 68 76 66 34 76 18 60Z','M12 44C8 14 40 6 68 10S126 14 122 40 96 74 64 70 16 74 12 44Z','M14 62C4 50 22 44 16 30S26 6 38 18 44 46 56 38 52 10 68 10 76 40 88 34 98 8 112 16 112 40 120 52 104 74 92 62 70 58 58 68 26 74 14 62Z','M12 20Q12 10 22 10H48Q56 10 56 18T64 26H88Q96 26 96 18T104 10H110Q120 10 120 20V60Q120 70 110 70H82Q74 70 74 62T66 54H44Q36 54 36 62T28 70H22Q12 70 12 60Z'];
+let trk=$('trk'),len=1;const map=i=>{trk.setAttribute('d',MAPS[i]);len=trk.getTotalLength();$('omap').setAttribute('d',MAPS[i]);$('ofa').textContent=FACT[i]};
+const FACT=['Wide bends, gentle hills, average width','Longest bends, highest hills, widest road','Tightest bends, steepest banking, narrowest road','Straights and quick side-steps, nearly flat'];
+function course(i){press('cos',i);press('ol',i);gl($('on'),CO[i][0],1);$('od').textContent=CO[i][1];if(booted&&timer&&trk0!==TUNE[i])music(TUNE[i]);map(i);if(sc&&(sc.state.mood!==i||!sc.state.rv))sc.go(i);poke()}
+function pick(i){craft=i;const c=CR[i];press('cl',i);gl($('cn'),c[0]);$('cst').style.background=css(c[3]);$('cd').textContent=c[1];$('cs').innerHTML=['Top speed','Pick-up','Turning','Charge'].map((n,j)=>`<span>${n}</span><div class="scale"><i style="width:${c[2][j]}%;background:${css(c[3])}"></i></div>`).join('');if(sc){sc.state.fin=c[3];sc.state.type=i}poke()}
+function fx(i){sel=i;press('fxl',i);const on=i>=0;for(const k of['split','tl','tr'])$(k).style.display=on?'block':'none';$('full').setAttribute('aria-pressed',!on);
+ const f=FX[on?i:6];$('say').innerHTML=on?`<h3>${f[0]}</h3><p>${f[2]}</p>`:'<h3>Everything on</h3><p>The mockup is showing all twenty-nine together.</p><p>Volumetric clouds, erosion noise and planar reflection are easy to spot, so try those first.</p>';
+ if(sc){sc.state.maskL=on?536870911&~(1<<FX[i][4]):536870911}place(split)}
+function place(x){split=Math.min(.95,Math.max(.05,x));$('split').style.left=$('tl').style.left=$('tr').style.left=split*100+'%';$('tl').style.transform='translateX(calc(-100% - 24px))';$('tr').style.transform='translateX(24px)';$('split').setAttribute('aria-valuenow',Math.round(split*100));if(sc)sc.state.split=sel>=0?split:-1;poke()}
+el('[data-gl]').forEach(e=>gl(e,e.dataset.gl,e.dataset.wrap));gl($('plc'),3);gl($('clk'),'1:07.42');gl($('spd'),548);gl($('bst'),'Boost');
+btns('scs',S.map(s=>s[1]),i=>show(S[i][0],1));btns('cos',CO.map(c=>c[0]),course);btns('ol',CO.map(c=>c[0]),course);btns('cl',CR.map(c=>c[0]),pick);
+btns('fxl',order.map(i=>`<span>${FX[i][0]}</span>`),i=>{boot();fx(i);show('race',1);$('phone').scrollIntoView({block:'start',behavior:still?'auto':'smooth'})});$('full').onclick=()=>fx(-1);
+el('#ol button,#cl button').forEach(b=>b.classList.add('pan'));
+el('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go,1));
+$('rl').innerHTML=[['1','Skua','2:52.90'],['2','You, Petrel','2:53.44'],['3','Tern','2:55.02'],['4','Gannet','2:57.61'],['5','Skua','2:58.15'],['6','Petrel','3:00.37'],['7','Tern','3:03.80'],['8','Gannet','3:06.29']].map(r=>`<div style="display:grid;grid-template-columns:4cqw 1fr auto;padding:.78cqw 2cqw;${r[0]==2?'background:var(--hot);color:#240a02;font-weight:700':r[0]%2?'background:#ffffff12':''}"><span class="n">${r[0]}</span><span>${r[1]}</span><span class="n">${r[2]}</span></div>`).join('');
+const opt=(n,v)=>`<div style="display:flex;justify-content:space-between;gap:1cqw;background:#ffffff12;padding:.75cqw 1.2cqw"><span>${n}</span><b>${v}</b></div>`;
+$('s1').innerHTML=opt('Steering','Thumb slider')+opt('Steering strength','60%')+opt('Vibration','On')+opt('Edge help','Light')+opt('Left-handed','Off')+opt('Automatic speed','On');
+$('s2').innerHTML=opt('Picture','60, all effects')+opt('Motion blur','70%')+opt('Camera shake','Low')+opt('Boost effects','Full')+opt('Music','80%')+opt('Engine and sea','100%');
+const B=[['Main scene',4.62],['Clouds',1.84],['Bounced light and occlusion',1.60],['Finishing and color',1.56],['Shadow maps',1.10],['Motion blur',1.05],['Road mirror',.54],['Light shafts',.42]];
+$('bud').innerHTML=[...B,['Total used',12.7,1],['Limit',16.7,1]].map(b=>`<span${b[2]?' style="font-weight:700"':''}>${b[0]}</span><div><i class="${b[0]==='Total used'?'h':''}" style="width:${b[1]/16.7*100}%"></i></div><span>${b[1].toFixed(1)}</span>`).join('');
+$('stg').innerHTML=[
+ ['Phone test','A bare scene with all twenty-nine effects held 60 for ten minutes at 67% picture size.'],
+ ['Handling','One course and one craft in plain grey. The test was whether you wanted another lap, and you said it was fun.'],
+ ['Sea, sky and surfaces','Pale Harbour got its sky, clouds, water, materials and shadows, checked side by side with the mockup.'],
+ ['Light and speed','Bounced light, reflections, shafts, spray and motion blur, with a working switch for each effect. Tilt steering was added at your request.'],
+ ['Racing','Rivals, barges, the three surge choices, results and the ghost. In 77 automatic races no craft overlapped and none got stuck.'],
+ ['Courses and craft','Three more courses, three more craft and the tunnels. Each craft leads on one course.'],
+ ['Sound','Music, engines, wind, spray and hits, all made in code. The music gives way when another app is playing.'],
+ ['Menus','Every screen, the championship and saving. Progress survived closing the app part way through.'],
+ ['Polish','Faster loading, gamepad, left-handed layout, reduced motion and the 30 minute run. You judged the phone comfortable to hold.']
+].map((x,i)=>`<li><span class="big">${i}</span><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('');
+const ROAD=["M12.7 71.1L12.2 67.0L11.9 62.9L11.8 58.8L11.8 54.7L11.8 50.6L11.8 46.5L11.9 42.4L12.1 38.3L12.5 34.2L13.2 30.1L14.3 26.2L15.9 22.4L18.2 19.0L21.1 16.2L24.7 14.2L28.7 13.3L32.8 13.3L36.8 14.2L40.5 15.9L43.8 18.4L46.4 21.5L48.4 25.1L49.9 28.9L51.5 32.7L53.4 36.4L55.9 39.7L58.8 42.5L62.3 44.7L66.2 46.0L70.3 46.3L74.3 45.7L78.1 44.1L81.3 41.5L83.8 38.3L85.4 34.5L86.5 30.6L87.4 26.6L88.5 22.6L90.0 18.8L91.9 15.1L94.4 11.9L97.6 9.3L101.3 7.6L105.4 7.0L109.4 7.6L113.0 9.6L115.8 12.6L117.6 16.2L118.2 20.3L117.8 24.4L116.5 28.3L114.4 31.8L111.8 35.0L109.3 38.2L107.1 41.7L105.7 45.5L105.0 49.6L105.0 53.7L105.6 57.7L106.3 61.8L106.5 65.9L105.5 69.9L103.5 73.4L100.5 76.2L96.8 78.0L92.8 78.7L88.7 78.6L84.6 77.8L80.7 76.5L76.9 75.0L73.1 73.5L69.2 72.4L65.1 72.0L61.0 72.6L57.2 74.1L53.8 76.4L51.0 79.4L48.6 82.7L46.1 86.0L43.2 88.9L39.8 91.1L35.9 92.6L31.9 93.0L27.8 92.2L24.1 90.5L20.9 88.0L18.1 84.9L16.0 81.4L14.4 77.6L13.3 73.7Z", "M7.0 63.4L7.0 59.8L7.0 56.3L7.1 52.7L7.3 49.2L7.5 45.6L7.9 42.1L8.5 38.6L9.3 35.2L10.5 31.8L11.9 28.6L13.7 25.5L15.9 22.7L18.4 20.2L21.3 18.0L24.3 16.3L27.6 14.9L31.0 14.0L34.6 13.5L38.1 13.6L41.6 14.1L45.0 15.1L48.3 16.5L51.3 18.4L54.1 20.6L56.5 23.2L58.6 26.0L60.7 28.9L63.0 31.6L65.5 34.1L68.4 36.2L71.6 37.9L74.9 38.9L78.5 39.3L82.0 39.0L85.4 38.0L88.6 36.5L91.5 34.5L94.4 32.3L97.2 30.2L100.3 28.4L103.6 27.1L107.0 26.3L110.6 26.2L114.0 27.1L117.1 28.8L119.7 31.2L121.6 34.2L122.7 37.6L123.0 41.1L122.6 44.6L121.5 48.0L119.8 51.1L117.6 53.9L115.0 56.3L112.1 58.4L109.0 60.1L105.7 61.5L102.4 62.8L99.1 64.0L95.8 65.3L92.5 66.6L89.2 68.0L86.0 69.5L82.9 71.3L79.8 73.0L76.7 74.7L73.5 76.4L70.3 77.8L66.9 79.0L63.5 79.8L60.0 80.3L56.4 80.3L52.9 80.2L49.3 80.2L45.8 80.5L42.3 81.2L38.9 82.2L35.5 83.3L32.2 84.5L28.8 85.5L25.3 86.2L21.7 86.5L18.3 85.8L15.0 84.5L12.1 82.4L9.7 79.8L8.2 76.6L7.4 73.1L7.1 69.6L7.0 66.0Z", "M36.2 65.3L36.2 61.3L36.2 57.2L36.2 53.1L36.2 49.1L36.2 45.0L36.2 40.9L36.2 36.9L36.2 32.8L36.2 28.7L36.2 24.6L36.3 20.6L36.6 16.5L37.6 12.6L39.9 9.2L43.4 7.3L47.4 7.1L51.1 8.7L53.7 11.8L54.9 15.7L55.3 19.8L55.4 23.8L55.4 27.9L55.4 32.0L55.4 36.0L55.4 40.1L55.4 44.2L55.4 48.2L55.4 52.3L55.5 56.4L55.9 60.4L57.2 64.3L59.7 67.4L63.4 69.0L67.5 68.7L71.0 66.8L73.2 63.4L74.2 59.5L74.5 55.4L74.6 51.4L74.6 47.3L74.6 43.2L74.6 39.1L74.6 35.1L74.6 31.0L74.6 26.9L74.6 22.9L74.7 18.8L75.3 14.8L76.8 11.0L79.7 8.2L83.5 7.0L87.5 7.6L90.8 9.9L92.7 13.5L93.5 17.4L93.8 21.5L93.8 25.6L93.8 29.6L93.8 33.7L93.8 37.8L93.8 41.9L93.8 45.9L93.8 50.0L93.8 54.1L93.8 58.1L93.8 62.2L93.8 66.3L93.7 70.3L93.5 74.4L93.0 78.4L91.9 82.3L89.8 85.8L86.7 88.4L82.9 89.7L78.8 89.7L74.9 88.8L70.9 87.9L66.9 87.3L62.8 87.6L58.9 88.7L55.2 90.3L51.4 92.0L47.5 93.0L43.5 92.5L40.1 90.4L37.8 87.1L36.7 83.2L36.3 79.1L36.2 75.1L36.2 71.0L36.2 66.9Z", "M21.8 75.4L21.8 71.9L21.8 68.4L21.8 64.9L21.8 61.4L21.9 57.9L22.6 54.5L24.2 51.4L24.6 47.9L24.6 44.4L24.6 40.9L24.6 37.4L24.1 34.0L22.5 30.9L21.9 27.5L21.8 24.0L21.9 20.5L22.2 17.0L23.1 13.6L24.8 10.6L27.6 8.5L30.9 7.4L34.4 7.0L37.9 7.0L41.4 7.1L44.7 8.2L47.9 9.5L51.3 9.8L54.8 9.8L58.3 10.0L61.8 10.6L65.0 11.9L67.6 14.2L69.2 17.3L69.9 20.7L70.1 24.2L70.1 27.7L70.5 31.1L71.9 34.3L74.5 36.6L77.8 37.8L81.3 38.1L84.8 38.1L88.3 37.8L91.5 36.5L94.8 35.4L98.3 35.4L101.7 36.1L104.8 37.7L106.9 40.4L107.9 43.8L108.2 47.3L108.2 50.8L107.8 54.2L106.3 57.4L105.5 60.7L105.4 64.2L105.4 67.7L105.4 71.2L105.4 74.7L105.2 78.2L104.8 81.7L103.9 85.1L102.2 88.1L99.6 90.4L96.4 91.7L92.9 92.4L89.4 92.6L85.9 92.6L82.5 91.9L79.3 90.5L75.9 89.9L72.4 89.9L68.9 89.9L65.4 89.9L61.9 90.0L58.6 91.1L55.5 92.6L52.0 93.0L48.5 93.0L45.0 93.0L41.5 93.0L38.0 93.0L34.6 92.8L31.1 92.2L27.9 91.0L25.2 88.8L23.2 85.9L22.2 82.5L21.9 79.0L21.8 75.5Z"];
+const LAP=['4.5','5.6','3.3','4.5'],PIC=['harbour','shelf','lantern','night'];
+$('crs').innerHTML=CO.map((c,i)=>`<div class="map"><svg viewBox="0 0 130 100" role="img" aria-label="Map of ${c[0]}"><path d="${ROAD[i]}"/></svg><div><h3>${c[0]}</h3><p class="dim">${LAP[i]} km a lap. ${FACT[i]}.</p><p>${ABOUT[i]}</p></div></div>`).join('');
+$('crf').innerHTML=CR.map((c,i)=>`<div><img loading="lazy" src="shots/craft-${c[0].toLowerCase()}.jpg" width="1212" height="540" alt="The ${c[0]} on the craft screen, with its four ratings"><h3>${c[0]}</h3><p>${c[1]}</p><p class="dim">${WINS[i]}</p></div>`).join('');
+$('gal').innerHTML=[['band-tunnel','The current band running through a tunnel on Lantern Deep, just after a pile-up.'],['menu-title','Title. The craft drives itself behind the menus.'],['menu-course','Course choice, with a map, your best race and three rival levels.'],['menu-cup','Championship. Points for each race are 10, 8, 6, 5, 4, 3, 2 and 1.'],['menu-help','How to ride, shown before your first race and again whenever you pause.'],['menu-settings','Settings. Tap a row to step through its choices.'],['menu-effects','Effects. Each of the twenty-nine can be switched off on its own.'],['tunnel','The ice tunnel on Blue Shelf. Taken at stage 5, before the race display got its final lettering.']].map(g=>`<figure><img loading="lazy" src="shots/${g[0]}.jpg" width="1212" height="540" alt=""><figcaption>${g[1]}</figcaption></figure>`).join('');
+const slide=d=>{const g=$('gal');g.scrollBy({left:d*(g.children[1].offsetLeft-g.children[0].offsetLeft),behavior:still?'auto':'smooth'})};
+$('gp').onclick=()=>slide(-1);$('gn').onclick=()=>slide(1);$('gal').onkeydown=e=>{if(/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();e.stopPropagation();slide(e.key==='ArrowLeft'?-1:1)}};
+const hero=i=>{press('hs',i);$('hero').src=`shots/race-${PIC[i]}.jpg`;$('hero').alt='Racing on '+CO[i][0]};
+btns('hs',CO.map(c=>c[0]),hero);press('hs',3);
+
+let mu,timer=0,trk0=0;
+$('trs').innerHTML=TRACKS.map((t,i)=>`<div><h3>${t.name}</h3><p style="color:var(--dim)">${CO[i][0]}. ${t.style}, ${t.bpm} beats a minute</p><p>${t.about}</p><button data-t="${i}" aria-pressed="false" style="margin-top:12px">Play</button></div>`).join('');
+const marks=()=>{const on=!!timer;$('snd').setAttribute('aria-pressed',on);$('snd').textContent=on?'Stop music':'Play music';el('[data-t]').forEach((b,i)=>{const me=on&&trk0===i;b.setAttribute('aria-pressed',me);b.textContent=me?'Stop':'Play'})};
+const volume=()=>{if(mu)mu.out.gain.setTargetAtTime(($('vol').value/100)**2*1.3,mu.c.currentTime,.03)};
+function music(i,on=true){trk0=i;if(!on){clearInterval(timer);timer=0;mu?.c.suspend();return marks()}
+ if(!mu)mu=new Music(new (window.AudioContext||webkitAudioContext)(),i);mu.c.resume();if(mu.i!==i||!timer)mu.track(i);volume();clearInterval(timer);timer=setInterval(()=>{if(document.hidden)return;mu.pump();if(sc?.ok)mu.react(cur==='race'?(sc.state.mode==='run'?sc.state.skim:1):0,sc.state.boost)},50);marks()}
+$('snd').onclick=()=>music(sc?TUNE[sc.state.mood]:trk0,!timer);$('vol').oninput=volume;
+$('trs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.t;if(timer&&trk0===i)music(i,false);else{course(i);music(i)}};
+document.addEventListener('visibilitychange',()=>{if(timer)document.hidden?mu.c.suspend():mu.c.resume()});
+let hush=false,last=0,ema=0,cnt=0,seen=true,t0=67.42;
+let was='run';
+function hud(){const s=sc.state,run=s.mode==='run';
+ $('hul').style.width=Math.max(0,s.hull)*100+'%';$('hul').style.background=s.hull<.35?'#ff3b22':'#fff';gl($('plc'),s.place);
+ const ahead=run&&(gapD(s.z+70)>0||gapD(s.z)>0),dl=debZ(Math.ceil((s.z-K.rough[1])/K.rough[0]))-s.z,deb=run&&dl>0&&dl<85;$('wrn').textContent=deb?'Wreckage ahead':'Open edge';$('wrn').style.display=run?'':'none';$('wrn').style.opacity=(deb||ahead)&&s.boost<.6?1:0;
+ $('oop').style.opacity=run?0:1;if(!run){const left=Math.max(1,Math.ceil((s.mode==='fall'?3.4:2.9)-s.mt));gl($('oo1'),s.mode==='fall'?'Off the edge':'Wrecked');$('oo1').style.alignItems='center';$('oo2').textContent='Back on the road in '+left}
+ if(was!==s.mode){if(timer&&mu&&!run){mu.hit('crash',mu.c.currentTime,.7,mu.tone,.6);mu.hit('tom',mu.c.currentTime,.9,mu.tone,.45)}was=s.mode}
+ $('chg').style.width=s.charge*100+'%';$('bst').style.opacity=s.boost>.15?1:0;gl($('spd'),Math.round(sc.speed*8.6+Math.sin(s.t*3)*3));const q=t0+s.t-3,m=Math.floor(q/60);gl($('clk'),m+':'+(q%60).toFixed(2).padStart(5,'0'));$('knob').style.transform=`translateX(${(s.steer||s.vx*.09)*6}cqw)`;const p=trk.getPointAtLength((s.z*.35)%len);$('dot').setAttribute('cx',p.x);$('dot').setAttribute('cy',p.y)}
+function tick(n){requestAnimationFrame(tick);if(!seen||document.hidden||hush){last=0;return}
+ const ms=last?n-last:16;last=n;if(waiting())return;sc.step(Math.min(ms,60)/1000);sc.draw();if(cur==='race'&&cnt%3===0)hud();
+ cnt++;if(ms<90)ema=ema?ema*.95+ms*.05:ms;if(cnt%120===0&&sc.sets[2]?.ok&&ema>38&&sc.w>500){sc.w=Math.max(480,sc.w*.8);sc.size();ema=0}}
+// time a few real frames once, then pick the sharpest size this graphics chip can hold
+function gauge(){const g=sc.gl,px=new Uint8Array(4),go=()=>{sc.draw();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px)};for(let i=0;i<4;i++)go();const a=performance.now();go();go();const ms=(performance.now()-a)/2;sc.w=Math.round(Math.min(1200,Math.max(480,720*Math.sqrt(13/ms))));sc.size()}
+const scr=$('scr');let drag=null;
+scr.onpointerdown=e=>{if(cur!=='race'||e.target.closest('button'))return;drag=e.clientX;scr.setPointerCapture(e.pointerId)};
+scr.onpointermove=e=>{if(drag!==null&&sc)sc.state.steer=Math.max(-1,Math.min(1,(e.clientX-drag)/(scr.clientWidth*.12)))};
+scr.onpointerup=scr.onpointercancel=()=>{drag=null;if(sc)sc.state.steer=0};
+const sk=$('skim'),hold=v=>{if(sc)sc.state.skimHold=v};sk.onpointerdown=e=>{sk.setPointerCapture(e.pointerId);hold(true)};sk.onpointerup=sk.onpointercancel=()=>hold(false);
+$('surge').onclick=()=>{if(sc){sc.state.boost=1;sc.state.charge=.12}};
+addEventListener('keydown',e=>{if(!sc||e.target===$('split'))return;if(cur==='race'&&scr.getBoundingClientRect().bottom>80){if(e.key==='ArrowLeft')sc.state.steer=-1;else if(e.key==='ArrowRight')sc.state.steer=1;else if(e.key==='ArrowDown'){hold(true);e.preventDefault()}}});
+addEventListener('keyup',e=>{if(!sc)return;if(/Left|Right/.test(e.key))sc.state.steer=0;if(e.key==='ArrowDown')hold(false)});
+const sp=$('split');sp.onpointerdown=e=>{sp.setPointerCapture(e.pointerId);sp.m=1};sp.onpointermove=e=>{if(sp.m){const r=scr.getBoundingClientRect();place((e.clientX-r.left)/r.width)}};sp.onpointerup=sp.onpointercancel=()=>sp.m=0;
+sp.onkeydown=e=>{if(e.key==='ArrowLeft')place(split-.05);if(e.key==='ArrowRight')place(split+.05)};
+let keep=0;$('stl').onclick=()=>{if(!sc?.ok)return;hush=!hush;$('stl').setAttribute('aria-pressed',hush);if(hush){keep=sc.w;sc.w=1600}else sc.w=keep;sc.size();if(!waiting())for(let i=0;i<(hush?10:1);i++)sc.draw()};
+const stunt=w=>{if(!sc?.ok)return boot();if(hush)$('stl').click();show('race',1);fx(-1);sc.stage(w);$('phone').scrollIntoView({block:'start',behavior:'smooth'})};$('dofall').onclick=()=>stunt('fall');$('docrash').onclick=()=>stunt('crash');
+$('fs').onclick=async()=>{try{await $('phone').requestFullscreen();await screen.orientation?.lock?.('landscape')}catch{}};
+const vis=new IntersectionObserver(e=>seen=e[0].isIntersecting);vis.observe(scr);
+const fromHash=()=>{const h=location.hash.slice(1);return S.some(s=>s[0]===h)?h:'race'};addEventListener('hashchange',()=>show(fromHash()));
+show(fromHash());course(0);pick(0);fx(-1);booted=true;
+let going=false;async function boot(){if(going)return;going=true;$('msg').textContent='Preparing the live scene. This can take about 40 seconds.';await new Promise(r=>setTimeout(r,60));try{sc=new Scene($('cv'));window.sc=sc;await sc.ready();sc.ok=1;window.t1=performance.now();$('msg').remove();show(cur);sc.step(0);
+ if(still){sc.w=1000;sc.size();sc.draw();hud()}else{gauge();requestAnimationFrame(tick)}
+ for(const k of [0,1,2])try{await sc.course(k)}catch(e){console.error(e.message)}}catch(e){$('msg').textContent=/WebGL/.test(e.message)?e.message:'The live scene could not start in this browser. The mockup screens still work.';console.error(e.message)}}
+$('go').onclick=boot;
+}</script></body></html>

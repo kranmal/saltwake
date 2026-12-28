@@ -1,0 +1,11 @@
+# Quick grey-box look at a course and the craft. blender -b --factory-startup -P preview.py -- <folder> <course> <views, comma separated> <out folder>
+import bpy, sys, numpy as np, mathutils as mu
+d, c, views, out = sys.argv[-4:]; b = open(f'{d}/geo_{c}.bin', 'rb').read(); nv, ni = np.frombuffer(b, np.uint32, 2); cam = np.frombuffer(b, np.float32, 400, 8).reshape(40, 10); V = np.frombuffer(b, np.float32, nv*5, 1608).reshape(-1, 5); I = np.frombuffer(b, np.uint32, ni, 1608+int(nv)*20).astype(np.int32)
+Z = lambda p: np.stack([p[..., 0], p[..., 2], p[..., 1]], -1)
+me = bpy.data.meshes.new('c'); me.vertices.add(nv); me.vertices.foreach_set('co', Z(V[:, :3]).ravel()); n = len(I)//3; me.loops.add(n*3); me.loops.foreach_set('vertex_index', I); me.polygons.add(n); me.polygons.foreach_set('loop_start', np.arange(n)*3); me.update(calc_edges=True)
+col = {0:(.08,.08,.09),1:(.6,.35,.1),2:(.3,.28,.26),3:(.1,.9,.5),6:(.7,.1,.05),7:(.45,.3,.22),8:(.8,.5,.05),9:(.4,.24,.15),10:(.7,.3,.15),11:(.9,.6,.2),12:(.4,.35,.3),13:(1,.7,.3),14:(.5,.75,.85),15:(.14,.14,.17),16:(1,.75,.3)}
+a = me.color_attributes.new('Col', 'BYTE_COLOR', 'POINT'); m = V[:, 3].astype(int) % 32; C = np.ones((nv, 4), np.float32); [C.__setitem__((m == k, slice(0, 3)), v) for k, v in col.items()]; a.data.foreach_set('color', C.ravel())
+ob = bpy.data.objects.new('c', me); S = bpy.context.scene; S.collection.objects.link(ob); S.render.engine = 'BLENDER_WORKBENCH'; S.display.shading.color_type = 'VERTEX'; S.display.shading.light = 'STUDIO'; S.display.shading.show_cavity = True; S.display.shading.show_shadows = True; S.render.resolution_x, S.render.resolution_y = 960, 428; S.world = bpy.data.worlds.new('w'); S.world.color = (.5,.55,.6)
+k = bpy.data.objects.new('k', bpy.data.cameras.new('k')); S.collection.objects.link(k); S.camera = k; k.data.clip_end = 3000; k.data.clip_start = .1
+for v in views.split(','):
+    r = cam[int(v)]; e, t, u = [mu.Vector(Z(r[i:i+3])) for i in (0, 3, 6)]; f = (t-e).normalized(); x = f.cross(u).normalized(); y = x.cross(f); k.matrix_world = mu.Matrix(((x.x,y.x,-f.x,e.x),(x.y,y.y,-f.y,e.y),(x.z,y.z,-f.z,e.z),(0,0,0,1))); k.data.sensor_width = 2; k.data.lens = float(r[9])*960/428/2*2/(960/428); k.data.sensor_fit = 'VERTICAL'; k.data.sensor_height = 2; S.render.filepath = f'{out}/pre_{c}_{v}.png'; bpy.ops.render.render(write_still=True)
